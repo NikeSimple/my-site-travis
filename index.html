@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRAVIS SCOTT — Eras Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body.is-loading { overflow: hidden; }
+    body.is-loading .apple-nav,
+    body.is-loading #smooth-content,
+    body.is-loading .apple-footer,
+    body.is-loading .cursor-dot,
+    body.is-loading .cursor-ring { visibility: hidden !important; }
+    #preloader {
+      position: fixed; inset: 0; z-index: 2147483647; display: flex;
+      align-items: center; justify-content: center; overflow: hidden; background: #000;
+    }
+    #preloader .preloader-top, #preloader .preloader-bottom {
+      position: absolute; left: 0; width: 100%; height: 50%; background: #000; z-index: 1;
+    }
+    #preloader .preloader-top { top: 0; }
+    #preloader .preloader-bottom { bottom: 0; }
+    #preloader .preloader-content { position: relative; z-index: 2; text-align: center; }
+  </style>
+</head>
+<body class="is-loading" data-theme="bio">
+
+  <!-- Кастомный курсор Apple-style -->
+  <div class="cursor-dot" id="cursor-dot"></div>
+  <div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- Preloader (Экран загрузки) -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-top"></div>
+    <div class="preloader-bottom"></div>
+    <div class="preloader-content">
+      <span class="preloader-label">CACTUS JACK ARCHIVE</span>
+      <div class="preloader-counter" id="preloader-counter">00</div>
+    </div>
+  </div>
+
+  <!-- Apple Sticky Navigation -->
+  <header class="apple-nav">
+    <div class="nav-container">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>LA FLAME</span>
+      </div>
+
+      <nav class="era-tabs" id="era-tabs">
+        <button class="era-tab active" data-era="bio">Биография</button>
+        <button class="era-tab" data-era="rodeo">Rodeo <span class="year">'15</span></button>
+        <button class="era-tab" data-era="birds">Birds <span class="year">'16</span></button>
+        <button class="era-tab" data-era="astroworld">Astroworld <span class="year">'18</span></button>
+        <button class="era-tab" data-era="utopia">Utopia <span class="year">'23</span></button>
+        <button class="era-tab" data-era="fortnite">Fortnite <span class="year">'20</span></button>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="sound-toggle magnetic" id="sound-toggle" title="Включить звук интерфейса">
+          <span class="eq-bars">
+            <i></i><i></i><i></i>
+          </span>
+          <span class="sound-text">SFX ON</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Живой фон -->
+  <div class="ambient-glow" id="ambient-glow"></div>
+  <div class="film-grain"></div>
+  <div class="background-portraits" aria-hidden="true">
+    <img class="background-portrait background-portrait-left" src="assets/images/travis-bg-photo.png" alt="">
+    <img class="background-portrait background-portrait-right" src="assets/images/travis-bg-pic.png" alt="">
+    <img class="background-mark" src="assets/images/travis-mark.png" alt="">
+  </div>
+
+  <main id="smooth-content">
+    <!-- HERO СЕКЦИЯ С ЖИВЫМ ТРЭВИСОМ -->
+    <section class="hero">
+      <div class="hero-bg-text" id="hero-bg-text">UTOPIA</div>
+
+      <!-- Интерактивный контейнер Трэвиса -->
+      <div class="travis-stage" id="travis-stage">
+        <div class="travis-aura" id="travis-aura"></div>
+        <img src="" alt="Travis Scott" class="travis-cutout" id="travis-img" />
+        <model-viewer id="fortnite-model" class="fortnite-model" data-model-src="assets/models/fortnite/travis-scott-fortnite.glb" loading="lazy" alt="3D-модель Трэвиса Скотта из Fortnite" camera-controls disable-zoom touch-action="pan-y" autoplay animation-name="M_MED_Cyclone.ao|Cyclone_Male_Idle" shadow-intensity="0.6" exposure="1.1" hidden></model-viewer>
+
+        <!-- Плавающие интерактивные бейджи вокруг Трэвиса -->
+        <div class="floating-badge badge-left" id="badge-left">
+          <span class="badge-title">ALBUM / EVENT</span>
+          <span class="badge-val" id="badge-album">UTOPIA</span>
+        </div>
+        <div class="floating-badge badge-right" id="badge-right">
+          <span class="badge-title">SIGNATURE</span>
+          <span class="badge-val" id="badge-adlib">"IT'S LIT!"</span>
+        </div>
+      </div>
+
+      <!-- Переключатель фото всех эр прямо на главную -->
+      <div class="hero-photo-strip" id="hero-photo-strip">
+        <span class="photo-strip-label">ФОТО НА ГЛАВНОЙ:</span>
+        <div class="photo-thumbs" id="photo-thumbs"></div>
+      </div>
+
+      <div class="hero-footer">
+        <div class="hero-meta">
+          <p class="hero-subtitle" id="hero-subtitle">Звук будущего, архитектура брутализма и новая реальность.</p>
+        </div>
+
+        <!-- Мини-плеер главного трека эры -->
+        <div class="apple-player magnetic" id="mini-player">
+          <button class="play-btn" id="play-btn" aria-label="Воспроизвести трек">▶</button>
+          <div class="track-info">
+            <span class="track-label">ЛОКАЛЬНЫЙ ТРЕК</span>
+            <span class="track-name" id="track-name">FE!N (feat. Playboi Carti)</span>
+            <span class="audio-status" id="audio-status">Аудиофайл из папки проекта</span>
+          </div>
+          <div class="waveform" id="waveform"><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Фотогалерея выбранной эпохи -->
+    <section class="era-gallery reveal" id="era-gallery" aria-labelledby="gallery-heading">
+      <div class="gallery-header">
+        <div>
+          <span class="eyebrow">АРХИВ // <span id="gallery-era-label">Биография</span></span>
+          <h2 class="gallery-title" id="gallery-heading">Фотоархив эпохи</h2>
+        </div>
+        <div class="gallery-controls" aria-label="Управление фотолентой">
+          <button class="gallery-arrow" id="gallery-prev" type="button" aria-label="Листать фотографии влево">←</button>
+          <button class="gallery-arrow" id="gallery-next" type="button" aria-label="Листать фотографии вправо">→</button>
+        </div>
+      </div>
+      <div class="era-gallery-track" id="era-gallery-track" tabindex="0" data-lenis-prevent-wheel aria-label="Фотографии выбранной эпохи"></div>
+      <p class="gallery-hint">Сначала фото выбранного раздела, затем общий архив. Листай колесом мыши или стрелками</p>
+    </section>
+
+    <!-- BENTO GRID (Сетка в стиле презентаций Apple) -->
+    <section class="bento-section">
+      <div class="section-header reveal">
+        <span class="eyebrow" id="era-eyebrow">ЭРА 04 // 2023—2026</span>
+        <h2 class="section-title" id="era-heading">Анатомия звука и стиля.</h2>
+      </div>
+
+      <div class="bento-grid">
+        <!-- Карточка 1: Описание эры -->
+        <div class="bento-card span-2 reveal">
+          <span class="card-tag">КОНЦЕПЦИЯ</span>
+          <h3 id="card-concept-title">Психоделический трэп и кинематограф</h3>
+          <p id="card-concept-desc">
+            В этой эре Трэвис полностью переосмыслил живые выступления, превратив сцены в сюрреалистичные миры с гигантскими скульптурами и пиротехникой.
+          </p>
+        </div>
+
+        <!-- Карточка 2: Главная цифра -->
+        <div class="bento-card stat-card reveal">
+          <span class="card-tag">ДОСТИЖЕНИЕ</span>
+          <div class="big-number" id="card-stat-num">#1</div>
+          <p id="card-stat-label">Дебют в чарте Billboard 200</p>
+        </div>
+
+        <!-- Карточка 3: Коллаборация -->
+        <div class="bento-card reveal">
+          <span class="card-tag">CACTUS JACK COLLAB</span>
+          <h3 id="card-collab-title">Air Jordan 1 Low</h3>
+          <p id="card-collab-desc">Культовый перевернутый свуш, ставший главным символом уличной моды десятилетия.</p>
+        </div>
+
+        <!-- Карточка 3.5: Атмосфера и звук эры -->
+        <div class="bento-card reveal">
+          <span class="card-tag" id="card-extra-title">АТМОСФЕРА И ЗВУК</span>
+          <p id="card-extra-desc"></p>
+        </div>
+
+        <!-- Карточка 3.6: Ключевые детали эры -->
+        <div class="bento-card span-2 reveal">
+          <span class="card-tag">ДЕТАЛИ И ОСОБЕННОСТИ ЭРЫ</span>
+          <ul class="highlights-list" id="era-highlights"></ul>
+        </div>
+
+        <!-- Карточка 4: Треклист / Хайлайты -->
+        <div class="bento-card span-2 reveal">
+          <span class="card-tag">КЛЮЧЕВЫЕ ТРЕКИ ЭРЫ</span>
+          <div class="tracks-list" id="tracks-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact-section" aria-labelledby="contact-heading" hidden>
+      <div class="contact-card">
+        <span class="eyebrow">ОБРАТНАЯ СВЯЗЬ</span>
+        <h2 id="contact-heading">Напиши создателю сайта</h2>
+        <p>Есть впечатления или идея? Сообщение придёт автору проекта на почту.</p>
+        <form id="contact-form" class="contact-form">
+          <label>Как тебя зовут
+            <input name="name" type="text" autocomplete="name" maxlength="80" placeholder="Твоё имя" required>
+          </label>
+          <label>Твоя почта <span>(необязательно)</span>
+            <input name="email" type="email" autocomplete="email" maxlength="120" placeholder="name@example.com">
+          </label>
+          <label>Сообщение
+            <textarea name="message" rows="5" maxlength="3000" placeholder="Напиши сообщение…" required></textarea>
+          </label>
+          <input type="text" name="_honey" class="contact-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="hidden" name="_subject" value="Сообщение с сайта Travis Scott — Eras Experience">
+          <button class="contact-submit" type="submit">Отправить сообщение <span>↗</span></button>
+          <p class="contact-status" id="contact-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Информация о событии Fortnite Astronomical -->
+    <section class="fortnite-event-section reveal" id="fortnite-section" style="display: none;">
+      <div class="event-box">
+        <span class="card-tag">FORTNITE // ASTRONOMICAL • АПРЕЛЬ 2020</span>
+        <h2>Astronomical: концерт внутри Fortnite</h2>
+        <p class="event-intro">Трэвис Скотт превратил остров Fortnite в интерактивную концертную площадку: гигантский аватар, смена игровых миров и музыка, встроенная в само действие.</p>
+        <div class="event-stats">
+          <div><strong>12,3 млн</strong><span>игроков одновременно на первом показе</span></div>
+          <div><strong>5</strong><span>показов концерта в апреле 2020 года</span></div>
+          <div><strong>27,7 млн</strong><span>уникальных игроков за всё событие</span></div>
+        </div>
+        <div class="event-experience">
+          <article><span>01</span><h3>Гигантский аватар</h3><p>Артист выступал в виде огромной внутриигровой фигуры, которую было видно по всему острову.</p></article>
+          <article><span>02</span><h3>Сцены менялись вместе с музыкой</h3><p>Зрители перемещались между разными визуальными мирами и игровыми пространствами.</p></article>
+          <article><span>03</span><h3>Премьера THE SCOTTS</h3><p>Во время шоу прозвучал новый на тот момент совместный трек Трэвиса Скотта и Kid Cudi.</p></article>
+        </div>
+        <div class="event-setlist"><span class="card-tag">ТРЕКЛИСТ СЦЕНЫ</span><p>SICKO MODE · HIGHEST IN THE ROOM · goosebumps · STARGAZING · THE SCOTTS</p></div>
+        <a class="event-source" href="https://www.fortnite.com/news/astronomical?lang=en-US" target="_blank" rel="noopener noreferrer">Официальная публикация Fortnite ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="apple-footer">
+    <p>Учебный проект // Разработано в стиле Apple Human Interface. Все права на музыку и образы принадлежат Cactus Jack Records.</p>
+  </footer>
+
+  <audio id="audio-player" preload="none"></audio>
+
+  <!-- Библиотеки GSAP и Lenis через CDN -->
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <!-- Главный скрипт -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
