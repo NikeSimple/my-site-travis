@@ -165,6 +165,111 @@ const fortniteSection = document.getElementById('fortnite-section');
 const contactSection = document.getElementById('contact-section');
 const galleryTrack = document.getElementById('era-gallery-track');
 const galleryEraLabel = document.getElementById('gallery-era-label');
+const cardDialog = document.getElementById('card-dialog');
+const dialogLabel = document.getElementById('card-dialog-label');
+const dialogTitle = document.getElementById('card-dialog-title');
+const dialogPreview = document.getElementById('card-dialog-preview');
+const dialogMore = document.getElementById('card-dialog-more');
+let lastDetailOpener = null;
+
+function addExpansionTrigger(card, className) {
+  if (card.querySelector(`.${className}`)) return;
+  const trigger = document.createElement('button');
+  trigger.className = className;
+  trigger.type = 'button';
+  trigger.setAttribute('aria-label', 'Открыть подробный текст');
+  trigger.innerHTML = '<span aria-hidden="true">↗</span><span class="sr-only">Открыть подробный текст</span>';
+  card.append(trigger);
+}
+
+function appendDialogParagraph(text, className = '') {
+  if (!text) return;
+  const paragraph = document.createElement('p');
+  paragraph.textContent = text;
+  if (className) paragraph.className = className;
+  dialogPreview.append(paragraph);
+}
+
+function openCardDetails(card, label, title, expandedText) {
+  lastDetailOpener = card.querySelector('.card-open-trigger, .event-open-trigger') || card;
+  dialogLabel.textContent = label;
+  dialogTitle.textContent = title;
+  dialogPreview.replaceChildren();
+  dialogMore.textContent = expandedText || '';
+
+  const stat = card.querySelector('.big-number');
+  if (stat) appendDialogParagraph(stat.textContent, 'dialog-stat');
+  const eventMetric = card.closest('.event-stats') ? card.querySelector('strong') : null;
+  if (eventMetric) {
+    appendDialogParagraph(eventMetric.textContent, 'dialog-stat');
+    appendDialogParagraph(card.querySelector('span')?.textContent || 'Показатель события');
+  }
+
+  const trackRows = card.querySelectorAll('.tracks-list .track-row');
+  if (trackRows.length) {
+    trackRows.forEach((row) => {
+      const item = document.createElement('p');
+      const trackTitle = row.querySelector('span:first-child')?.textContent || '';
+      const duration = row.querySelector('span:last-child')?.textContent.replace(/[▶❚]/g, '').trim() || '';
+      item.className = 'dialog-item';
+      item.textContent = duration ? `${trackTitle} · ${duration}` : trackTitle;
+      dialogPreview.append(item);
+    });
+  } else {
+    card.querySelectorAll('p, .highlights-list li').forEach((item) => {
+      appendDialogParagraph(item.textContent.trim(), item.matches('li') ? 'dialog-item' : '');
+    });
+  }
+
+  cardDialog.classList.remove('is-closing');
+  cardDialog.showModal();
+  lenis.stop();
+  document.body.classList.add('dialog-open');
+}
+
+function closeCardDetails() {
+  if (!cardDialog.open || cardDialog.classList.contains('is-closing')) return;
+  cardDialog.classList.add('is-closing');
+  window.setTimeout(() => {
+    if (cardDialog.open) cardDialog.close();
+  }, 220);
+}
+
+document.addEventListener('click', (event) => {
+  const card = event.target.closest('.bento-card[data-card]');
+  if (card) {
+    if (event.target.closest('.track-row-playable')) return;
+    const kind = card.dataset.card;
+    const title = card.querySelector('h3')?.textContent ||
+      (kind === 'stat' ? document.getElementById('card-stat-label').textContent : '') ||
+      (kind === 'highlights' ? 'Главные факты эпохи' : '') ||
+      (kind === 'tracks' ? 'Ключевые треки эпохи' : '') ||
+      card.querySelector('.card-tag')?.textContent || 'Подробнее';
+    openCardDetails(card, card.querySelector('.card-tag')?.textContent || '', title, card.dataset.expandedText);
+    return;
+  }
+
+  const eventCard = event.target.closest('.event-experience article, .event-stats > div');
+  if (eventCard) {
+    const title = eventCard.querySelector('h3')?.textContent || eventCard.querySelector('span')?.textContent || 'Astronomical';
+    openCardDetails(eventCard, 'FORTNITE // ASTRONOMICAL', title, eventCard.dataset.expandedText);
+    return;
+  }
+
+  if (event.target === cardDialog) closeCardDetails();
+});
+
+document.getElementById('card-dialog-close').addEventListener('click', closeCardDetails);
+cardDialog.addEventListener('cancel', (event) => {
+  event.preventDefault();
+  closeCardDetails();
+});
+cardDialog.addEventListener('close', () => {
+  cardDialog.classList.remove('is-closing');
+  document.body.classList.remove('dialog-open');
+  lenis.start();
+  lastDetailOpener?.focus?.({ preventScroll: true });
+});
 
 function renderEraGallery(eraKey) {
   const data = ERAS_DATA[eraKey];
@@ -575,6 +680,17 @@ function loadEraContent(eraKey) {
     button.addEventListener('click', () => {
       togglePlaybackForTrack({ title: button.dataset.title, audio: button.dataset.audio });
     });
+  });
+
+  document.querySelectorAll('.bento-card[data-card]').forEach((card) => {
+    card.dataset.expandedText = data.expanded?.[card.dataset.card] || '';
+    addExpansionTrigger(card, 'card-open-trigger');
+  });
+  document.querySelectorAll('.event-experience article').forEach((card) => {
+    addExpansionTrigger(card, 'event-open-trigger');
+  });
+  document.querySelectorAll('.event-stats > div').forEach((card) => {
+    addExpansionTrigger(card, 'event-open-trigger');
   });
 
   setPlayingUI(!audioPlayer.paused && Boolean(activeTrack));

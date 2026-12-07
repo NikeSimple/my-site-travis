@@ -729,6 +729,7 @@ body {
 }
 
 .bento-card {
+  position: relative;
   background: var(--surface-color);
   border: 1px solid var(--surface-border);
   border-radius: 28px;
@@ -739,6 +740,38 @@ body {
 .bento-card:hover {
   transform: translateY(-4px);
   border-color: var(--accent-color);
+}
+.bento-card[data-card] { cursor: pointer; }
+.bento-card[data-card] > .card-tag { padding-right: 36px; }
+.card-open-trigger, .event-open-trigger {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--surface-border);
+  border-radius: 50%;
+  background: rgba(0,0,0,.18);
+  color: var(--accent-color);
+  font: 16px/1 'Inter', sans-serif;
+  cursor: pointer;
+  transition: color .2s ease, background .2s ease, transform .2s ease;
+}
+.card-open-trigger:hover, .event-open-trigger:hover {
+  background: var(--accent-color);
+  color: var(--bg-color);
+  transform: rotate(45deg);
+}
+.card-open-trigger .sr-only, .event-open-trigger .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
 }
 .span-2 { grid-column: span 2; }
 
@@ -889,6 +922,10 @@ body {
 .event-stats, .event-experience { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .event-stats { margin: 28px 0 38px; }
 .event-stats div, .event-experience article { padding: 22px; border: 1px solid var(--surface-border); border-radius: 20px; background: rgba(255,255,255,.035); }
+.event-stats > div { position: relative; padding-right: 58px; cursor: pointer; transition: border-color .25s ease, transform .25s ease; }
+.event-stats > div:hover { border-color: var(--accent-color); transform: translateY(-3px); }
+.event-experience article { position: relative; padding-right: 58px; cursor: pointer; transition: border-color .25s ease, transform .25s ease; }
+.event-experience article:hover { border-color: var(--accent-color); transform: translateY(-3px); }
 .event-stats strong { display: block; font: 800 clamp(25px, 4vw, 40px) 'Syne', sans-serif; color: var(--accent-color); }
 .event-stats span { display: block; margin-top: 8px; color: var(--text-secondary); font-size: 13px; line-height: 1.45; }
 .event-experience article > span { color: var(--accent-color); font-size: 11px; letter-spacing: .15em; }
@@ -899,6 +936,60 @@ body {
 .event-setlist p { color: var(--text-primary); line-height: 1.7; letter-spacing: .03em; }
 .event-source { display: inline-block; margin-top: 24px; color: var(--accent-color); font-size: 13px; text-decoration: none; }
 .event-source:hover { text-decoration: underline; }
+
+/* Разворачиваемые текстовые карточки */
+.card-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(720px, calc(100vw - 32px));
+  max-width: none;
+  max-height: min(82dvh, 760px);
+  margin: auto;
+  padding: clamp(26px, 5vw, 48px);
+  overflow: auto;
+  color: var(--text-primary);
+  background: rgba(16, 12, 21, .97);
+  border: 1px solid var(--accent-color);
+  border-radius: 28px;
+  box-shadow: 0 30px 100px rgba(0,0,0,.55), 0 0 60px var(--glow-color);
+  overscroll-behavior: contain;
+}
+.card-dialog[open] { animation: card-dialog-in .32s cubic-bezier(.2,.8,.2,1) both; }
+.card-dialog::backdrop {
+  background: rgba(3, 2, 8, .78);
+  backdrop-filter: blur(9px);
+  animation: card-backdrop-in .24s ease both;
+}
+.card-dialog.is-closing { animation: card-dialog-out .2s ease both; }
+.card-dialog.is-closing::backdrop { animation: card-backdrop-out .2s ease both; }
+@keyframes card-dialog-in { from { opacity: 0; transform: translateY(24px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes card-dialog-out { to { opacity: 0; transform: translateY(12px) scale(.98); } }
+@keyframes card-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes card-backdrop-out { to { opacity: 0; } }
+.card-dialog-close {
+  position: sticky;
+  float: right;
+  top: 0;
+  width: 42px;
+  height: 42px;
+  margin: -12px -12px 0 12px;
+  border: 1px solid var(--surface-border);
+  border-radius: 50%;
+  background: rgba(255,255,255,.06);
+  color: var(--text-primary);
+  font-size: 25px;
+  cursor: pointer;
+}
+.card-dialog-close:hover { background: var(--accent-color); color: var(--bg-color); }
+.card-dialog > .card-tag { padding-top: 6px; }
+.card-dialog h2 { clear: both; margin: 10px 0 18px; font: 800 clamp(25px, 4vw, 36px)/1.15 'Syne', sans-serif; }
+.card-dialog-preview { color: var(--text-secondary); line-height: 1.65; }
+.card-dialog-preview p { margin: 0 0 10px; }
+.card-dialog-preview .dialog-stat { margin: 0 0 10px; color: var(--accent-color); font: 800 clamp(34px, 7vw, 56px)/1 'Syne', sans-serif; }
+.card-dialog-preview .dialog-item { padding: 10px 12px; margin: 0 0 8px; border: 1px solid var(--surface-border); border-radius: 13px; background: rgba(255,255,255,.035); }
+.card-dialog-more { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--surface-border); color: var(--text-primary); line-height: 1.75; }
+.card-dialog-hint { margin: 22px 0 0; color: var(--text-secondary); font-size: 12px; text-align: center; }
+body.dialog-open { overflow: hidden; }
 .apple-footer {
   text-align: center;
   padding: 40px 24px;
@@ -975,6 +1066,7 @@ body {
   .section-title { font-size: clamp(29px, 8vw, 42px); line-height: 1.12; }
   .bento-grid { gap: 12px; }
   .bento-card { padding: 22px 18px; border-radius: 22px; }
+  .card-open-trigger, .event-open-trigger { top: 12px; right: 12px; width: 34px; height: 34px; }
   .bento-card h3 { font-size: 19px; line-height: 1.3; }
   .bento-card p { font-size: 14px; }
   .track-row { gap: 10px; padding: 13px 12px; font-size: 13px; }
@@ -987,6 +1079,9 @@ body {
   .contact-submit { min-height: 48px; justify-self: stretch; justify-content: center; }
   .event-box { padding: 25px 18px; border-radius: 24px; }
   .event-stats div, .event-experience article { padding: 18px; }
+  .event-experience article { padding-right: 54px; }
+  .card-dialog { width: calc(100vw - 22px); max-height: calc(100dvh - 24px); padding: 25px 19px; border-radius: 22px; }
+  .card-dialog-close { width: 44px; height: 44px; margin: -9px -5px 0 10px; }
   .apple-footer { padding: 30px 18px; line-height: 1.6; }
 }
 
