@@ -567,12 +567,15 @@ audioPlayer.addEventListener('ended', () => setPlayingUI(false));
 const contactForm = document.getElementById('contact-form');
 if (contactForm) {
   contactForm.addEventListener('submit', async (event) => {
+    if (event.submitter?.hasAttribute('data-native-submit')) return;
     event.preventDefault();
     const status = document.getElementById('contact-status');
     const submit = contactForm.querySelector('.contact-submit');
+    const fallback = contactForm.querySelector('[data-native-submit]');
     const values = Object.fromEntries(new FormData(contactForm).entries());
     status.className = 'contact-status';
     status.textContent = 'Отправляю сообщение…';
+    fallback.hidden = true;
     submit.disabled = true;
 
     try {
@@ -587,16 +590,27 @@ if (contactForm) {
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(values)
       });
-      const result = await response.json();
+      const responseText = await response.text();
+      let result = {};
+      try {
+        result = responseText ? JSON.parse(responseText) : {};
+      } catch {
+        throw new Error('Сервис вернул непонятный ответ. Попробуй обычную отправку формы.');
+      }
       if (!response.ok || result.success === 'false' || result.success === false) {
-        throw new Error(result.message || 'Не удалось отправить сообщение.');
+        throw new Error(result.message || `Сервис не принял сообщение (код ${response.status}).`);
+      }
+      if (result.success !== 'true' && result.success !== true) {
+        throw new Error(result.message || 'Сервис не подтвердил отправку сообщения.');
       }
       status.classList.add('success');
       status.textContent = 'Готово! Сообщение отправлено создателю сайта 💌';
       contactForm.reset();
     } catch (error) {
       status.classList.add('error');
-      status.textContent = 'Не получилось отправить. Проверь интернет и попробуй ещё раз.';
+      status.textContent = `${error.message || 'Не получилось связаться с сервисом отправки.'} Если это первая отправка на этот адрес, проверь почту и подтверди FormSubmit.`;
+      fallback.hidden = false;
+      console.error('Contact form submission failed:', error);
     } finally {
       submit.disabled = false;
     }

@@ -910,6 +910,17 @@ body {
   cursor: pointer;
 }
 .contact-submit:disabled { opacity: .65; cursor: wait; }
+.contact-fallback {
+  justify-self: start;
+  padding: 11px 16px;
+  border: 1px solid var(--surface-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-primary);
+  font: 600 13px 'Inter', sans-serif;
+  cursor: pointer;
+}
+.contact-fallback[hidden] { display: none; }
 .contact-status { min-height: 20px; color: var(--text-secondary); font-size: 13px; }
 .contact-status.success { color: #8fe0aa; }
 .contact-status.error { color: #ff9393; }
