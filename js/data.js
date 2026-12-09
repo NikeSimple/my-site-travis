@@ -233,7 +233,7 @@ export const ERAS_DATA = {
     album: "FORTNITE ASTRONOMICAL",
     adlib: '"HIGHEST IN THE ROOM!"',
     subtitle: "В апреле 2020 года Fortnite и Трэвис Скотт представили Astronomical — интерактивный концерт внутри игры с гигантским игровым аватаром и меняющимися сценами.",
-    image: "assets/images/fortnite.jpg",
+    image: "assets/images/gallery/fortnite-render.jpg",
     gallery: [
       { image: "assets/images/astroworld.png", title: "Музыкальная эпоха события", alt: "Обложка альбома Astroworld" },
       { image: "assets/images/gallery/fortnite-render.jpg", title: "Astronomical // игровой образ", alt: "Цифровой образ Трэвиса Скотта в игровой эстетике" },
