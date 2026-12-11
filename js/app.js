@@ -585,7 +585,7 @@ if (contactForm) {
         contactForm.reset();
         return;
       }
-      const response = await fetch('https://formsubmit.co/ajax/boba.mix999@gmail.com', {
+     const response = await fetch('https://formspree.io/f/xaejenrn', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(values)
