@@ -597,8 +597,8 @@ if (contactForm) {
       } catch {
         throw new Error('Сервис вернул непонятный ответ. Попробуй обычную отправку формы.');
       }
-      if (!response.ok || result.success === 'false' || result.success === false) {
-        throw new Error(result.message || `Сервис не принял сообщение (код ${response.status}).`);
+           if (!response.ok || !result.ok) {
+        throw new Error(result.error || `Сервис не принял сообщение (код ${response.status}).`);
       }
       if (result.success !== 'true' && result.success !== true) {
         throw new Error(result.message || 'Сервис не подтвердил отправку сообщения.');
